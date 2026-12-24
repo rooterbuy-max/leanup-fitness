@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LEANUP">
+<link rel="manifest" href="manifest.json">
+<title>LEANUP — Personal Fitness</title>
+<style>
+:root{--bg:#080c0a;--panel:#111915;--panel2:#17221b;--green:#a3ff5f;--muted:#9aaba0;--line:#26352b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b3020 0,transparent 36%),var(--bg);color:#f4f8f4;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 22px}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand span{color:var(--green)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.mark{width:43px;height:43px;border-radius:14px;background:var(--green);color:#0a100b;display:grid;place-items:center;font-size:23px;font-weight:900}
+.hero{background:linear-gradient(130deg,#1d3322,#111915 68%);border:1px solid #314a35;border-radius:23px;padding:22px;margin-bottom:18px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.7px}.hero h1{font-size:29px;line-height:1.08;margin:10px 0}.hero p{color:#c0cec2;line-height:1.5;margin:0 0 17px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0b120d;border-radius:14px;padding:12px 8px}.stat b{display:block;font-size:19px;color:var(--green)}.stat small{color:var(--muted);font-size:10px}
+h2{font-size:18px;margin:23px 2px 12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{border:1px solid var(--line);background:var(--panel);color:#dce6de;padding:10px 0;border-radius:11px;font-weight:700}.day.active{background:var(--green);color:#0b120d;border-color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:12px}.exercise{padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block;font-size:15px}.exercise small{color:var(--muted)}input[type=checkbox]{accent-color:var(--green);width:21px;height:21px}
+.progress{height:8px;background:#26352b;border-radius:20px;overflow:hidden;margin:10px 0 14px}.bar{height:100%;background:var(--green);width:0%;transition:.2s}
+button.action{background:var(--green);border:0;border-radius:13px;padding:13px 16px;font-weight:800;color:#09100a;width:100%;margin-top:8px}button.secondary{background:var(--panel2);color:#f3f7f3;border:1px solid var(--line)}
+input[type=number]{width:100%;background:#0b120d;color:white;border:1px solid var(--line);padding:13px;border-radius:12px;font-size:16px;margin:8px 0}
+nav{position:sticky;bottom:0;display:flex;gap:8px;background:#080c0aee;padding:10px 0 4px;margin-top:18px}nav button{flex:1;background:var(--panel);border:1px solid var(--line);color:#dce6de;border-radius:12px;padding:11px 4px;font-size:12px}nav button.active{border-color:var(--green);color:var(--green)}
+.panel{display:none}.panel.active{display:block}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 2px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">LEAN<span>UP</span></div><div class="tag">YOUR PERSONAL HOME FITNESS</div></div><div class="mark">L</div></header>
+<section class="hero">
+ <div class="eyebrow">8-WEEK BEGINNER JOURNEY</div>
+ <h1>Build strength.<br>Stay consistent.</h1>
+ <p>Home workouts for a lean, athletic body. No gym. No equipment required.</p>
+ <div class="stats"><div class="stat"><b>4 days</b><small>STRENGTH / WEEK</small></div><div class="stat"><b>30 min</b><small>SESSION GOAL</small></div><div class="stat"><b>8–10 h</b><small>SLEEP TARGET</small></div></div>
+</section>
+<section id="workout" class="panel active">
+ <div class="row"><h2>Weekly workout</h2><span class="muted" id="dayLabel">Monday</span></div>
+ <div class="days" id="days"></div>
+ <div class="card"><div class="row"><strong id="planTitle">Chest + core</strong><span class="muted" id="doneText">0/3 done</span></div><div class="progress"><div class="bar" id="bar"></div></div><div id="exercises"></div><button class="action secondary" id="reset">Reset this day</button></div>
+ <p class="note">Warm up for 5 minutes. Rest 60–90 seconds between sets. Stop if you feel sharp pain. Keep your form controlled.</p>
+</section>
+<section id="progress" class="panel">
+ <h2>Your progress</h2><div class="card"><strong>Body measurements</strong><p class="muted">Enter your measurements when you know them. They stay on this device.</p><label class="muted">Weight (kg)</label><input id="weight" type="number" min="1" max="300" step=".1" placeholder="e.g. 58"><label class="muted">Height (cm)</label><input id="height" type="number" min="50" max="250" step=".1" placeholder="e.g. 170"><button class="action" id="save">Save measurements</button><p id="saved" class="muted"></p></div>
+ <div class="card"><strong>Consistency</strong><p class="muted" id="totalDone">0 exercises completed in this browser</p></div>
+</section>
+<section id="food" class="panel">
+ <h2>Simple Indian food guide</h2>
+ <div class="card"><strong>Breakfast</strong><p class="muted">Eggs or dal + idli/dosa or oats + fruit.</p></div>
+ <div class="card"><strong>Lunch</strong><p class="muted">Rice/chapati + dal, fish, chicken, paneer or beans + vegetables.</p></div>
+ <div class="card"><strong>Snack</strong><p class="muted">Banana, milk, curd, roasted chana or peanuts.</p></div>
+ <div class="card"><strong>Dinner</strong><p class="muted">Rice/chapati + a protein source + vegetables.</p></div>
+ <p class="note">At 17, avoid crash diets, calorie restriction, or supplements marketed for fast muscle gain. Eat enough and sleep 8–10 hours.</p>
+</section>
+<nav><button class="active" data-tab="workout">🏋️ Workout</button><button data-tab="progress">📈 Progress</button><button data-tab="food">🍎 Food</button></nav>
+<script>
+const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const names=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const plans=[
+ ["Chest + core",[["Push-ups","3 sets · 8–12 reps"],["Knee push-ups","2 sets · 8–10 reps"],["Plank","3 sets · 20 sec"]]],
+ ["Legs + abs",[["Squats","3 sets · 12 reps"],["Reverse lunges","2 sets · 8 each leg"],["Knee raises","2 sets · 10 reps"]]],
+ ["Recovery",[]],
+ ["Back + shoulders",[["Superman hold","3 sets · 15 sec"],["Pike push-ups","2 sets · 6–8 reps"],["Reverse snow angels","2 sets · 10 reps"]]],
+ ["Full body",[["Push-ups","2 sets · 8 reps"],["Squats","2 sets · 12 reps"],["Glute bridges","2 sets · 12 reps"],["Plank","2 sets · 20 sec"]]],
+ ["Light activity",[["Easy walk","15–20 minutes"],["Gentle stretching","5 minutes"]]],
+ ["Rest",[]]
+];
+let selected=0, checks=JSON.parse(localStorage.getItem("leanupChecks")||"{}");
+const daysEl=document.getElementById("days");
+days.forEach((d,i)=>{let b=document.createElement("button");b.className="day"+(i===0?" active":"");b.textContent=d;b.onclick=()=>selectDay(i);daysEl.appendChild(b)});
+function selectDay(i){selected=i;document.querySelectorAll(".day").forEach((b,j)=>b.classList.toggle("active",j===i));render()}
+function render(){let [title,items]=plans[selected];document.getElementById("dayLabel").textContent=names[selected];document.getElementById("planTitle").textContent=title;let host=document.getElementById("exercises");host.innerHTML="";
+items.forEach((item,i)=>{let key=selected+"-"+i;let row=document.createElement("div");row.className="exercise row";let info=document.createElement("div");info.innerHTML="<strong>"+item[0]+"</strong><small>"+item[1]+"</small>";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checks[key];cb.onchange=()=>{checks[key]=cb.checked;localStorage.setItem("leanupChecks",JSON.stringify(checks));render()};row.append(info,cb);host.appendChild(row)});
+let done=items.filter((_,i)=>checks[selected+"-"+i]).length;document.getElementById("doneText").textContent=done+"/"+items.length+" done";document.getElementById("bar").style.width=(items.length?done/items.length*100:0)+"%";document.getElementById("totalDone").textContent=Object.values(checks).filter(Boolean).length+" exercises completed in this browser"}
+document.getElementById("reset").onclick=()=>{plans[selected][1].forEach((_,i)=>delete checks[selected+"-"+i]);localStorage.setItem("leanupChecks",JSON.stringify(checks));render()};
+document.getElementById("save").onclick=()=>{localStorage.setItem("leanupWeight",document.getElementById("weight").value);localStorage.setItem("leanupHeight",document.getElementById("height").value);document.getElementById("saved").textContent="Saved on this device."};
+document.getElementById("weight").value=localStorage.getItem("leanupWeight")||"";document.getElementById("height").value=localStorage.getItem("leanupHeight")||"";
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab))});
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
